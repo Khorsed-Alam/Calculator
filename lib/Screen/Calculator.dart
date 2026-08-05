@@ -23,7 +23,7 @@ class _CalculatorState extends State<Calculator> {
         _output = '0';
         _input = '0';
         _operation = '';
-        num1 = 0.0;
+        num1 = _output as double;
         num2 = 0.0;
 
       }else if (buttonText == '+' || buttonText == '-' || buttonText == '*' || buttonText == '/')
@@ -43,7 +43,13 @@ class _CalculatorState extends State<Calculator> {
         }else if (_operation == '/') {
           _output = (num1 / num2).toString();
         }
-      }else {
+
+        _input = _output;
+        num1=double.parse(_output);
+        _operation = '';
+      }
+
+      else {
         _input = _input + buttonText;
         _output = _input;
       }
